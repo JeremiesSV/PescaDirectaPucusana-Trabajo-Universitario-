@@ -1,0 +1,5 @@
+services:
+  core-api:
+    environment:
+      TEST_DB_USER: ${TEST_DB_USER:-}
+      TEST_DB_PASSWORD: ${TEST_DB_PASSWORD:-}

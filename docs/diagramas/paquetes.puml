@@ -1,0 +1,27 @@
+@startuml
+package "core-api/app" {
+ package presentation
+ package application
+ package domain
+ package infrastructure
+ component composicion
+ presentation ..> application
+ presentation ..> domain
+ application ..> domain
+ infrastructure ..> domain
+ composicion ..> application
+ composicion ..> infrastructure
+}
+package notifications {
+ component "app.py" as N
+ package servicio {
+  component "base.py" as B
+  component "identidad.py" as I
+  component "mensajes.py" as M
+ }
+ N ..> B
+ N ..> I
+ N ..> M
+}
+I ..> presentation : REST interno
+@enduml

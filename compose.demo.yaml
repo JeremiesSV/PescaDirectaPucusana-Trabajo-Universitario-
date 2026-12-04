@@ -1,0 +1,5 @@
+services:
+  web:
+    build:
+      args:
+        VITE_DATOS_DEMO: "true"

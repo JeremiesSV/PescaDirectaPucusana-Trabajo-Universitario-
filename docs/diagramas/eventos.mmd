@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant C as core-api
+    participant P as pesca_core
+    participant R as outbox-relay
+    participant Q as RabbitMQ
+    participant N as notifications
+    participant B as pesca_notifications
+    C->>P: Operación comercial + registros_outbox en la misma transacción
+    R->>P: Leer evento pendiente con bloqueo
+    R->>Q: Publicar sobre v1 en pdp.eventos
+    Q-->>R: Publisher confirm
+    R->>P: Marcar publicado
+    Q->>N: Entregar desde pdp.notificaciones
+    alt Procesamiento correcto o duplicado
+        N->>B: Registrar evento y avisos en una transacción si es nuevo
+        N-->>Q: ACK tras commit
+    else Error transitorio
+        N->>Q: Reintento con TTL y confirmación
+    else Inválido o agotado
+        N->>Q: Publicar a pdp.notificaciones.fallidos
+    end

@@ -1,0 +1,34 @@
+@startuml
+actor Usuario
+participant "React" as Web
+participant Nginx
+participant "core-api" as Core
+database "pesca_core" as DB
+participant Notifications
+Usuario -> Web : Iniciar sesión
+Web -> Nginx : POST /api/v1/auth/login
+alt cuota excedida
+ Nginx --> Web : 429 y Retry-After
+else cuota disponible
+ Nginx -> Core : login
+ Core -> DB : verificar usuario y guardar sesión si procede
+ Core --> Web : access JWT y cookie de refresh HttpOnly
+end
+Web -> Nginx : Solicitud protegida de avisos con Bearer
+Nginx -> Notifications : REST público
+Notifications -> Core : POST /internal/v1/sesiones/validar\nBearer + X-Servicio-Clave
+Core -> DB : verificar sesión y rol vigente
+Core --> Notifications : identidad o rechazo
+Web -> Nginx : POST /api/v1/auth/refresh con cookie
+Nginx -> Core : refresh
+Core -> DB : bloquear sesión y rotar hash
+alt refresh reutilizado
+ Core -> DB : confirmar revocación
+ Core --> Web : 401
+else refresh válido
+ Core --> Web : nuevo JWT y cookie
+end
+Web -> Core : POST /api/v1/auth/logout vía Nginx
+Core -> DB : revocar sesión
+Core --> Web : 204 y borrar cookie
+@enduml

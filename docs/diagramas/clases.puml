@@ -1,0 +1,72 @@
+@startuml
+hide empty members
+package autenticacion {
+ class Usuario
+ class Sesion
+ class ServicioAutenticacion
+ class GestorJWT
+ class GestorContrasenas
+ Sesion --> Usuario : usuario_id
+ ServicioAutenticacion ..> Sesion
+ ServicioAutenticacion ..> GestorJWT
+ ServicioAutenticacion ..> GestorContrasenas
+}
+package desembarque {
+ class Embarcacion
+ class TurnoDesembarque
+ class ServicioDesembarque
+ class ColaTurnosFIFO
+ class EstadoOperativo
+ TurnoDesembarque --> Embarcacion : embarcacion_id
+ ServicioDesembarque ..> ColaTurnosFIFO
+ ServicioDesembarque ..> EstadoOperativo
+}
+package comercio {
+ class LotePesca
+ class Inventario
+ class MovimientoInventario
+ class ServicioLotes
+ class LotePescaFactory
+ class IndiceCatalogoAVL
+ class ServicioPedidos
+ class Pedido
+ class DetallePedido
+ class PedidoBuilder
+ class PilaBorradoresPedido
+ class EstadoPedidoOperativo
+ class ServicioFlete
+ interface EstrategiaCalculoFlete
+ class FleteFijo
+ class FletePorDistanciaYPeso
+ ServicioLotes ..> LotePescaFactory
+ ServicioLotes ..> IndiceCatalogoAVL
+ LotePesca --> TurnoDesembarque : desembarque_id
+ Inventario --> LotePesca : lote_id
+ MovimientoInventario --> Inventario : inventario_id
+ DetallePedido --> LotePesca
+ ServicioPedidos ..> PedidoBuilder
+ ServicioPedidos ..> PilaBorradoresPedido
+ ServicioPedidos ..> EstadoPedidoOperativo
+ PedidoBuilder ..> ServicioFlete
+ PedidoBuilder ..> DetallePedido
+ FleteFijo ..|> EstrategiaCalculoFlete
+ FletePorDistanciaYPeso ..|> EstrategiaCalculoFlete
+ ServicioFlete ..> EstrategiaCalculoFlete
+}
+package logistica {
+ class ServicioRutas
+ class GrafoLogistico
+ class RutaDistribucion
+ class Despacho
+ ServicioRutas ..> GrafoLogistico
+ Despacho --> RutaDistribucion
+ ServicioPedidos ..> Despacho
+}
+package reportes {
+ class ServicioReportes
+ interface RepositorioReportes
+ class ReportesSQL
+ ServicioReportes ..> RepositorioReportes
+ ReportesSQL ..|> RepositorioReportes
+}
+@enduml

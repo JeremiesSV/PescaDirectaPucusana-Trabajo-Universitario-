@@ -1,0 +1,123 @@
+
+services:
+  web:
+    build: ./web
+    networks: [default, entrada]
+    ports:
+      - "${WEB_BIND_IP:-127.0.0.1}:${WEB_PORT:-8080}:80"
+    depends_on:
+      core-api:
+        condition: service_healthy
+      notifications:
+        condition: service_started
+    restart: unless-stopped
+  postgres:
+    image: postgres:17.5-alpine
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      POSTGRES_USER: ${POSTGRES_USER:?Configura POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      CORE_DB_USER: ${CORE_DB_USER:?Configura CORE_DB_USER}
+      CORE_DB_PASSWORD: ${CORE_DB_PASSWORD:?Configura CORE_DB_PASSWORD}
+      NOTIF_DB_USER: ${NOTIF_DB_USER:?Configura NOTIF_DB_USER}
+      NOTIF_DB_PASSWORD: ${NOTIF_DB_PASSWORD:?Configura NOTIF_DB_PASSWORD}
+      CREATE_TEST_DB: ${CREATE_TEST_DB:-false}
+      TEST_DB_USER: ${TEST_DB_USER:-}
+      TEST_DB_PASSWORD: ${TEST_DB_PASSWORD:-}
+      RELAY_DB_USER: ${RELAY_DB_USER:-pdp_relay}
+      RELAY_DB_PASSWORD: ${RELAY_DB_PASSWORD:-}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./infra/postgres/init/01-crear-bases.sh:/docker-entrypoint-initdb.d/01-crear-bases.sh:ro
+      - ./infra/postgres/provisionar-relay.sh:/opt/pdp/provisionar-relay.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+  rabbitmq:
+    image: rabbitmq:4.1.4-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?Configura RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?Configura RABBITMQ_DEFAULT_PASS}
+    volumes:
+      - rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  core-api:
+    build: ./core-api
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      CORE_DB_USER: ${CORE_DB_USER:?Configura CORE_DB_USER}
+      CORE_DB_PASSWORD: ${CORE_DB_PASSWORD:?Configura CORE_DB_PASSWORD}
+      CORE_DB_NAME: ${CORE_DB_NAME:-pesca_core}
+      JWT_SECRET: ${JWT_SECRET:?Configura JWT_SECRET}
+      INTERNAL_AUTH_SECRET: ${INTERNAL_AUTH_SECRET:-}
+      JWT_ISSUER: ${JWT_ISSUER:-pesca-directa-pucusana}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-pesca-directa-web}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-15}
+      REFRESH_TOKEN_DAYS: ${REFRESH_TOKEN_DAYS:-7}
+      ARGON2_TIME_COST: ${ARGON2_TIME_COST:-3}
+      ARGON2_MEMORY_COST: ${ARGON2_MEMORY_COST:-65536}
+      ARGON2_PARALLELISM: ${ARGON2_PARALLELISM:-4}
+      CORS_ORIGINS: ${CORS_ORIGINS:-[]}
+      PEDIDOS_PARAMETROS: ${PEDIDOS_PARAMETROS:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/salud', timeout=2).close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    restart: unless-stopped
+  notifications:
+    build:
+      context: ./notifications
+      additional_contexts:
+        mensajeria: ./infra/mensajeria
+    environment:
+      NOTIF_DB_USER: ${NOTIF_DB_USER:?Configura NOTIF_DB_USER}
+      NOTIF_DB_PASSWORD: ${NOTIF_DB_PASSWORD:?Configura NOTIF_DB_PASSWORD}
+      INTERNAL_AUTH_SECRET: ${INTERNAL_AUTH_SECRET:-}
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?Configura RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?Configura RABBITMQ_DEFAULT_PASS}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/salud', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    restart: unless-stopped
+  outbox-relay:
+    build:
+      context: ./outbox-relay
+      additional_contexts:
+        mensajeria: ./infra/mensajeria
+    environment:
+      RELAY_DB_USER: ${RELAY_DB_USER:-pdp_relay}
+      RELAY_DB_PASSWORD: ${RELAY_DB_PASSWORD:-}
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?Configura RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?Configura RABBITMQ_DEFAULT_PASS}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+networks:
+  default:
+    internal: true
+  entrada: {}
+volumes:
+  postgres:
+  rabbitmq:

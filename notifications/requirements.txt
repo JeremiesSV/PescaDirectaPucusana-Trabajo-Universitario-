@@ -1,0 +1,10 @@
+aio-pika==9.5.8
+alembic==1.17.2
+fastapi==0.165.0
+httpx==0.28.1
+pamqp==3.3.0
+psycopg[binary]==3.2.13
+pydantic==2.12.4
+SQLAlchemy==2.0.44
+starlette==1.10.0
+uvicorn==0.38.0

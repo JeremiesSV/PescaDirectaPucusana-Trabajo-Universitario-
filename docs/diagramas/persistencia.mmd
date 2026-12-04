@@ -1,0 +1,32 @@
+flowchart LR
+    subgraph Core["pesca_core · 0006"]
+      U["usuarios"] --> S["sesiones"]
+      U --> E["embarcaciones"]
+      E --> T["turnos_desembarque"]
+      T --> L["lotes_pesca"]
+      ES["especies"] --> RE["restricciones_especie"]
+      ES --> L
+      L --> I["inventarios"]
+      I --> M["movimientos_inventario"]
+      P["pedidos"] --> M
+      U --> P
+      P --> DP["detalles_pedido"]
+      L --> DP
+      P --> H["historial_pedido"]
+      P --> CB["cambios_borrador"]
+      P --> X["despachos"]
+      D["destinos_logisticos"] --> P
+      D --> AL["aristas_logisticas"]
+      D --> R["rutas_distribucion"]
+      R --> X
+      U --> AU["registros_auditoria"]
+      O["registros_outbox"]
+    end
+    subgraph Notif["pesca_notifications · 0001"]
+      NS["suscripciones"]
+      NN["notificaciones"]
+      NE["eventos_procesados"]
+    end
+    O -.->|UUID lógico en el evento| NE
+    U -.->|UUID lógico| NS
+    U -.->|UUID lógico| NN

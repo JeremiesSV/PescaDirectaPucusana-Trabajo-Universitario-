@@ -1,0 +1,37 @@
+.env
+.env.*
+.env-*
+!.env.example
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.venv/
+node_modules/
+web/dist/
+web/coverage/
+
+# Credenciales del administrador
+env.admin
+env.admin.*
+*.dpapi
+# Material privado o local
+/.vscode/
+/docs/das/*.pdf
+**/env.*
+!**/env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.kdbx
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+*.log
+**/id_rsa
+**/id_ed25519
+**/docker-volumes/
+**/volumes/

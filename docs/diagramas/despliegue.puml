@@ -1,0 +1,27 @@
+@startuml
+node "Host Docker" {
+ node "Red de entrada" {
+  node "web · Nginx 80" as Web
+ }
+ node "Red interna" {
+  node "core-api · 8000" as Core
+  node "notifications · 8000" as N
+  node "outbox-relay" as Relay
+  node "rabbitmq · 5672" as MQ
+  node "postgres · 5432" {
+   database pesca_core as P
+   database pesca_notifications as PN
+  }
+ }
+}
+actor "Navegador local" as B
+B --> Web : 127.0.0.1:8080 por defecto
+Web --> Core : /api/v1/
+Web --> N : /api/notificaciones/v1/
+N --> Core : /internal/v1/
+Core --> P : SQL
+Relay --> P : SQL limitado a Outbox
+Relay --> MQ : AMQP
+MQ --> N : AMQP
+N --> PN : SQL
+@enduml

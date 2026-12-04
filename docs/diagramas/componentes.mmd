@@ -1,0 +1,11 @@
+flowchart LR
+    A["Pescador, restaurante y administrador"] --> W["web · React y Nginx"]
+    W -->|REST público| C["core-api · FastAPI"]
+    W -->|REST público| N["notifications · FastAPI"]
+    C -->|SQL| P[("pesca_core")]
+    C -->|Guarda eventos| P
+    R["outbox-relay"] -->|SQL limitado| P
+    R -->|Publica y espera confirmación| Q["RabbitMQ"]
+    Q -->|Consume y confirma| N
+    N -->|REST interno v1| C
+    N -->|SQL| B[("pesca_notifications")]

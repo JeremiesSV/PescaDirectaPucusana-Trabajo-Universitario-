@@ -12,6 +12,7 @@ import { CabeceraPagina } from '../components/ui/CabeceraPagina';
 import { atributosCampo, Campo } from '../components/ui/Campo';
 import { Card } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
+import { FotoEspecie } from '../components/ui/FotoEspecie';
 import { decimalPositivo, kg, soles } from '../features/gestion/decimales';
 import { Listado } from '../features/gestion/Listado';
 import { useListado } from '../features/gestion/useListado';
@@ -74,7 +75,7 @@ export function Catalogo() {
     <Listado consulta={consulta} vacio="No hay capturas publicadas con disponibilidad para esta búsqueda.">
       {({ items }) => <div className="ofertas-catalogo">{items.map((oferta) =>
         <article key={oferta.id} className="oferta-catalogo">
-          <div className="oferta-ilustracion" aria-hidden><Fish size={54} strokeWidth={1.1} /></div>
+          <FotoEspecie key={oferta.especie} especie={oferta.especie} />
           <div className="oferta-cuerpo">
             <h2>{oferta.especie}</h2>
             <p><ShipWheel size={16} aria-hidden /> {oferta.embarcacion}</p>

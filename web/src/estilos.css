@@ -219,6 +219,7 @@
 .ofertas-catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: 16px; }
 .oferta-catalogo { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--linea); border-radius: 14px; background: white; box-shadow: 0 8px 26px #101f2909; }
 .oferta-ilustracion { min-height: 105px; display: grid; place-items: center; color: #9ae9df; background: repeating-radial-gradient(ellipse at 72% 130%, transparent 0 13px, #4fb5b33b 14px 15px, transparent 16px 25px), linear-gradient(145deg,#102a3e,#146474); }
+.oferta-ilustracion img { width: 100%; height: clamp(105px, 22vw, 175px); object-fit: cover; }
 .oferta-cuerpo { display: grid; gap: 10px; padding: 17px; align-content: start; }
 .oferta-cuerpo h2 { font-size: 1.32rem; }
 .oferta-cuerpo p { display: flex; align-items: center; gap: 6px; color: var(--secundario); }
@@ -237,7 +238,7 @@
 }
 
 .formularios-logistica { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.mapa-logistico { height: clamp(15rem, 42vh, 28rem); margin-top: 1rem; border-radius: .85rem; z-index: 0; background: #e4f0f1; }
+.mapa-logistico.leaflet-container { height: clamp(15rem, 42vh, 28rem); margin-top: 1rem; border-radius: .85rem; z-index: 0; background: repeating-linear-gradient(0deg, #00495516 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, #00495516 0 1px, transparent 1px 28px), #e4f0f1; }
 .seguimiento-logistico { min-width: 0; }
 @media (max-width: 720px) { .formularios-logistica { grid-template-columns: minmax(0, 1fr); } }
 

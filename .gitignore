@@ -35,3 +35,6 @@ env.admin.*
 **/id_ed25519
 **/docker-volumes/
 **/volumes/
+
+!core-api/migrations/env.py
+!notifications/migrations/env.py

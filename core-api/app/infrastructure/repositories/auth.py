@@ -27,6 +27,7 @@ from app.infrastructure.repositories.desembarque import EspeciesSQL, TurnosSQL
 from app.infrastructure.repositories.gestion import AuditoriaSQL, EmbarcacionesSQL
 from app.infrastructure.repositories.logistica import LogisticaSQL
 from app.infrastructure.repositories.lotes import LotesSQL
+from app.infrastructure.repositories.pagos import PagosSQL
 from app.infrastructure.repositories.pedidos import PedidosSQL
 from app.infrastructure.repositories.reportes import ReportesSQL
 
@@ -243,6 +244,7 @@ class TransaccionSQL:
         self.lotes: RepositorioLotes = LotesSQL(bd)
         self.pedidos: RepositorioPedidos = PedidosSQL(bd)
         self.logistica = LogisticaSQL(bd)
+        self.pagos = PagosSQL(bd)
         self.reportes = ReportesSQL(bd)
 
 

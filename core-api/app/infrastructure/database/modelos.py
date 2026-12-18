@@ -310,6 +310,26 @@ class CambioBorradorORM(Base):
     fecha: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class PagoORM(Base):
+    __tablename__ = "pagos"
+    __table_args__ = (
+        UniqueConstraint("pedido_id", name="uq_pagos_pedido_id"),
+        CheckConstraint("importe > 0", name="ck_pagos_importe"),
+        CheckConstraint(
+            "metodo IN ('YAPE','PLIN','TRANSFERENCIA_BANCARIA','EFECTIVO_CONTRA_ENTREGA')",
+            name="ck_pagos_metodo",
+        ),
+        CheckConstraint("confirmado_en >= registrado_en", name="ck_pagos_fechas"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True)
+    pedido_id: Mapped[UUID] = mapped_column(ForeignKey("pedidos.id"))
+    importe: Mapped[Decimal] = mapped_column(Numeric(24, 2))
+    metodo: Mapped[str] = mapped_column(String(25))
+    registrado_en: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    confirmado_en: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class HistorialPedidoORM(Base):
     __tablename__ = "historial_pedido"
     __table_args__ = (

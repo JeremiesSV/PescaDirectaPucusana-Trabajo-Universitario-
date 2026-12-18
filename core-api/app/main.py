@@ -22,6 +22,7 @@ from app.presentation.controllers import (
     interno,
     logistica,
     lotes,
+    pagos,
     pedidos,
     reportes,
     usuarios,
@@ -124,6 +125,7 @@ def crear_app(config: Configuracion, motor: Engine | None = None) -> FastAPI:
     app.include_router(desembarque.router, prefix="/api/v1")
     app.include_router(lotes.router, prefix="/api/v1")
     app.include_router(pedidos.router, prefix="/api/v1")
+    app.include_router(pagos.router, prefix="/api/v1")
     app.include_router(logistica.router, prefix="/api/v1")
     app.include_router(reportes.router, prefix="/api/v1")
     app.include_router(interno.router)

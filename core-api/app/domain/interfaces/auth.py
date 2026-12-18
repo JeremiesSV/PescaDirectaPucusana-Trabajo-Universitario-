@@ -10,6 +10,7 @@ from app.domain.interfaces.desembarque import RepositorioEspecies, RepositorioTu
 from app.domain.interfaces.gestion import RepositorioAuditoria, RepositorioEmbarcacion
 from app.domain.interfaces.logistica import RepositorioLogistica
 from app.domain.interfaces.lotes import RepositorioLotes
+from app.domain.interfaces.pagos import RepositorioPagos
 from app.domain.interfaces.pedidos import RepositorioPedidos
 from app.domain.interfaces.reportes import RepositorioReportes
 
@@ -50,6 +51,7 @@ class Transaccion(Protocol):
     especies: RepositorioEspecies
     lotes: RepositorioLotes
     pedidos: RepositorioPedidos
+    pagos: RepositorioPagos
     logistica: RepositorioLogistica
     reportes: RepositorioReportes
 

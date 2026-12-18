@@ -17,6 +17,7 @@ import { Skeleton } from '../components/ui/Skeleton';
 import { Tabla } from '../components/ui/Tabla';
 import { useSesion } from '../features/auth/Sesion';
 import { decimalPositivo, kg, soles } from '../features/gestion/decimales';
+import { PagoPedido } from '../features/gestion/PagoPedido';
 import { mensaje } from '../features/gestion/formularios';
 import { Listado } from '../features/gestion/Listado';
 import { useListado } from '../features/gestion/useListado';
@@ -248,6 +249,7 @@ export function Pedidos() {
         borrar={() => id && void operar(async () => { await eliminarPedido(id); return null; }, 'Borrador eliminado.')} />)}
     {vista && !editar && <>
       <Resumen vista={vista} />
+      {estado === 'ENTREGADO' && usuario && <PagoPedido key={vista.pedido.id} id={vista.pedido.id} rol={usuario.rol} />}
       <Card><h2>Seguimiento</h2>
         {vista.historial.length ? <ol className="pasos-turno" aria-label="Historial de estados">
           {vista.historial.map((h) => <li key={h.id} aria-current={h.estado === estado ? 'step' : undefined}>

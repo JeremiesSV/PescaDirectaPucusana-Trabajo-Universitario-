@@ -30,6 +30,10 @@ package comercio {
  class IndiceCatalogoAVL
  class ServicioPedidos
  class Pedido
+ class Pago
+ class ServicioPagos
+ Pedido "1" -- "0..1" Pago
+ ServicioPagos ..> Pago
  class DetallePedido
  class PedidoBuilder
  class PilaBorradoresPedido

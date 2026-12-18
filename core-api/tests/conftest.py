@@ -94,6 +94,7 @@ def cliente(config: Configuracion, motor: Engine) -> Iterator[TestClient]:
             app.state.servicios.especies.transaccion = transaccion
             app.state.servicios.lotes.transaccion = transaccion
             app.state.servicios.pedidos.transaccion = transaccion
+            app.state.servicios.pagos.transaccion = transaccion
             app.state.servicios.reportes.transaccion = transaccion
             yield cliente
         tx.rollback()

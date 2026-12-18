@@ -4,6 +4,18 @@
 
 El documento principal elegido por Vanguard Core es el **DAS v0.3 APA7**, gestionado externamente. El PDF histórico v0.1 se conserva localmente en `docs/das/` y queda excluido de Git porque su portada contiene datos personales. Los números de figura de este repositorio remiten al PDF histórico. El [registro de ampliaciones](docs/ampliaciones-das.md), las [evidencias de cierre](docs/evidencias/README.md) y los [diagramas fuente](docs/diagramas/README.md) documentan la implementación vigente.
 
+## Etapa 9 · Pagos manuales
+
+En **Pedidos**, abre un pedido entregado. El restaurante propietario puede declarar Yape, Plin, transferencia bancaria o efectivo contra entrega. El pescador que vendió el pedido puede confirmar la recepción. El administrador puede consultar el método, el importe y el estado. El pago es un registro manual y los reportes conservan los importes acordados de pedidos entregados. [AMP-14 y contrato](docs/evidencias/pagos-etapa9.md)
+
+La demostración y la suite de backend usan un proyecto Docker separado, puerto 18094 y credenciales ficticias. Desde la raíz, con Python y Docker activos, ejecuta el siguiente comando.
+
+```powershell
+python infra/verificacion/etapa9.py
+```
+
+Abre [127.0.0.1:18094](http://127.0.0.1:18094). Usa `admin-demo@example.org`, `pescador-demo@example.org` o `restaurante-demo@example.org`. Consulta `DEMO_CLAVE` en el archivo local `.env.verificacion-etapa9`. El guion deja un pedido entregado con pago confirmado para consultar desde los tres roles.
+
 ## Etapas 1 a 8
 
 El bloque 1A incluye la API de autenticación y autorización, PostgreSQL y RabbitMQ. Desde la Etapa 6, `outbox-relay` publica eventos confirmados por RabbitMQ y `notifications` consume y persiste los avisos en su propia base. El bloque 1B incluye el inicio público, registro, inicio de sesión y paneles por rol. Nginx publica únicamente web en 127.0.0.1:8080 por defecto. WEB_PORT permite cambiar el puerto. Los servicios internos permanecen en una red Docker aislada. Solo web se conecta además a la red de entrada necesaria para publicar el puerto en Docker Desktop.

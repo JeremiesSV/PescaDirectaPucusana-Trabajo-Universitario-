@@ -53,7 +53,7 @@ El PDF histórico contiene diagramas como imágenes y no desarrolla los capítul
 
 ## 2. Estado actual del proyecto
 
-### 2.1 Etapa en curso: **Etapa 8 — Reportes, trazabilidad y verificación final**
+### 2.1 Etapa en curso: **Etapa 9 — Registro manual de pagos (AMP-14)**
 
 | Bloque | Contenido | Estado |
 |---|---|---|
@@ -61,7 +61,7 @@ El PDF histórico contiene diagramas como imágenes y no desarrolla los capítul
 | **1B** | Frontend: identidad visual, inicio público, login, registro, layout y tres paneles base, pruebas Vitest | ✅ Verificado |
 | **1C** | Guía de ejecución en Windows y lista de comprobación de aceptación | ⏳ PENDIENTE |
 
-### 2.2 Hoja de ruta indicativa (Etapas 1 a 8)
+### 2.2 Hoja de ruta indicativa (Etapas 1 a 9)
 
 | Etapa | Alcance | RF / CU principales |
 |---|---|---|
@@ -73,6 +73,7 @@ El PDF histórico contiene diagramas como imágenes y no desarrolla los capítul
 | 6 | Notificaciones, suscripciones, outbox-relay, RabbitMQ, validación interna de sesiones | RF03, RF22 · CU04, CU05 |
 | 7 | Logística: completar tarifas (Strategy), grafos, rutas, Leaflet y despachos | RF05, RF18, RF21 · CU07, CU19, CU20 |
 | 8 | Reportes, trazabilidad completa, panel administrativo completo, endurecimiento, pruebas de rendimiento | RF20, RF23, RF24 · CU09, CU21–CU23 |
+| 9 | Declarar y confirmar manualmente el pago de pedidos entregados | AMP-14 |
 
 ### 2.3 Estado de los servicios
 
@@ -725,6 +726,7 @@ La Etapa 1 solo se considera **cumplida** cuando **todo** lo siguiente es verifi
 | AMP-11 | Columna `refresh_hashes_usados` para detectar reutilización de credenciales rotadas (sección 6.2) | ✅ APROBADO (ratificado el 30/11/2026) |
 | AMP-12 | Trazabilidad consultada a partir de tablas existentes | Registrada en el cierre documental |
 | AMP-13 | Organización interna simplificada de notifications | Registrada en el cierre documental |
+| AMP-14 | Registro manual con importe acordado, propiedad, auditoría y estado independiente | ✅ Aprobada por Jeremies el 17/12/2026 |
 
 Cada ampliación se documenta en `docs/ampliaciones-das.md` con: contexto, decisión, alternativas, consecuencias, requerimientos afectados y vistas del DAS a actualizar.
 

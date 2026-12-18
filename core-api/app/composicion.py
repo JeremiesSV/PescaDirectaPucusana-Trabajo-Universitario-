@@ -14,6 +14,7 @@ from app.application.services.gestion import (
 )
 from app.application.services.logistica import ServicioRutas
 from app.application.services.lotes import ServicioLotes
+from app.application.services.pagos import ServicioPagos
 from app.application.services.pedidos import ServicioPedidos
 from app.application.services.reportes import ServicioReportes
 from app.application.services.usuarios import ServicioUsuarios
@@ -39,6 +40,7 @@ class Servicios(NamedTuple):
     especies: ServicioEspecies
     lotes: ServicioLotes
     pedidos: ServicioPedidos
+    pagos: ServicioPagos
     rutas: ServicioRutas
     reportes: ServicioReportes
 
@@ -82,6 +84,7 @@ def preparar_servicios(config: Configuracion, motor: Engine) -> Servicios:
             parametros.empaque,
             parametros.hielo,
         ),
+        ServicioPagos(transaccion),
         ServicioRutas(transaccion),
         ServicioReportes(transaccion),
     )

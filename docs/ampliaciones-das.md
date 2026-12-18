@@ -75,3 +75,12 @@ Cierre documental del 03/12/2026. En RF20 y CU09, CU23 y CU24, `ServicioReportes
 ## AMP-13 · Organización interna simplificada de notifications
 
 Cierre documental del 03/12/2026. Para ADR06, ADR07 y ADR14, `app.py` concentra rutas y consultas de avisos y suscripciones. `servicio/base.py`, `identidad.py` y `mensajes.py` separan conexión, identidad y mensajería. Se registra una organización más pequeña que la variante por paquetes del core. El servicio conserva su base, su consumidor AMQP y la validación interna según AMP-07.
+
+## AMP-14 · Registro manual de pagos
+
+**Aprobada por Jeremies el 17/12/2026.** La Etapa 9 amplía el seguimiento de pedidos entregados. La funcionalidad se incorpora al core y se adapta al detalle de pedidos en web.
+
+- **Decisión.** Un único pago por pedido entregado. El restaurante propietario declara Yape, Plin, transferencia bancaria o efectivo contra entrega. Se deriva el importe acordado en Decimal y se guarda una copia. El pescador del pedido confirma la recepción y el administrador consulta. El estado de pago se deriva de la fila y sus fechas independientemente del pedido.
+- **Alternativas consideradas.** Guardar el método y estado en pedidos, usar un servicio separado o integrar una pasarela. El registro separado en `pesca_core` permite preservar el flujo comercial y auditar cambios bajo la misma transacción.
+- **Consecuencias.** Migración reversible 0007 y tres rutas REST de pagos. El sistema registra acciones manuales, sin procesamiento de dinero ni datos bancarios. Los importes de reportes conservan su significado. Se utiliza auditoría existente.
+- **Trazabilidad.** Se añade el requisito de la ampliación sin atribuirlo al DAS original. Reutiliza RD09 por propiedad, RD17–RD18 por el cálculo y conservación del total, RNF08 por autorización, RNF16 por auditoría y ADR02, ADR05 y ADR08. El detalle del pedido (CU18) gana una sección de pago. Las vistas de clases, persistencia y contrato incorporan el registro como extensión a las figuras históricas 9A y 26B. [Contrato y datos](evidencias/pagos-etapa9.md)

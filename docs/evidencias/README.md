@@ -5,6 +5,7 @@ Cierre del 3 de diciembre de 2026, hora de Lima. Las evidencias complementan el 
 | Documento | Contenido |
 |---|---|
 | [Demostración manual del 3 y 4 de diciembre](demostracion-manual.md) | Pedido de bonito, saldo de inventario y movimientos observados. |
+| [Etapa 9 · Pagos manuales](pagos-etapa9.md) | Contrato, archivos y resultados del entorno de pagos. |
 | [Acta de verificación final](verificacion-cierre.md) | Resultados del cierre, método, alcance y limitaciones. |
 | [Contratos](contratos.md) | Rutas REST internas, productores, campos y consumidores AMQP. |
 | [Correspondencia UML](correspondencia-uml.md) | Clases previstas, funciones y módulos efectivamente implementados. |

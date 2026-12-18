@@ -12,6 +12,8 @@ El entorno de desarrollo aplica migraciones explícitas. Las filas de prueba y d
 | `pesca_core` | [0006](../../core-api/migrations/versions/0006_logistica.py) | `aristas_logisticas`, `rutas_distribucion`, `despachos` | Ruta con copia del recorrido, salida y entrega, red referencial inicial. |
 | `pesca_notifications` | [0001](../../notifications/migrations/versions/0001_notificaciones.py) | `suscripciones`, `notificaciones`, `eventos_procesados` | Deduplicación por evento y avisos propios. |
 
+La Etapa 9 añade `pagos` en [`0007`](../../core-api/migrations/versions/0007_pagos_manuales.py) según AMP-14. El diccionario de sesiones y las revisiones anteriores se conservan.
+
 Alembic mantiene su tabla `alembic_version` en cada base. `pesca_core_test` reproduce las 19 tablas comerciales y técnicas de core en un proyecto de pruebas separado, sin acceso a las bases operativas. Notifications utiliza exclusivamente su base. El relay tiene acceso de lectura y actualización por columna únicamente al Outbox. El alcance de permisos se comprueba usando PostgreSQL real en [etapa8.py](../../infra/verificacion/etapa8.py).
 
 

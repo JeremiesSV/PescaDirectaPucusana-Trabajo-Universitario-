@@ -40,7 +40,8 @@ async function enviar<T>(ruta: string, opciones: RequestInit = {}, token = acces
   try {
     respuesta = await fetch(ruta.startsWith('/api/notificaciones/v1/') ? ruta : raiz + ruta, {
       ...opciones, headers, cache: 'no-store',
-      credentials: ruta.startsWith(auth) ? 'include' : 'omit',
+      // El túnel privado necesita su cookie en las solicitudes al mismo origen.
+      credentials: ruta.startsWith(auth) ? 'include' : 'same-origin',
       signal: opciones.signal ?? AbortSignal.timeout(12000),
     });
   } catch {

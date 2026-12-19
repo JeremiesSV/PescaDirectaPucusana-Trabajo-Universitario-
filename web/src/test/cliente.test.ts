@@ -6,6 +6,25 @@ const respuesta = (estado: number, cuerpo: object = {}) =>
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 
 describe('Cliente HTTP', () => {
+  it('envía credenciales del mismo origen y el Bearer al consultar el perfil tras iniciar sesión', async () => {
+    const envio = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(respuesta(200, { access_token: 'token-de-prueba' }))
+      .mockResolvedValueOnce(respuesta(200, { ok: true }));
+    vi.stubGlobal('fetch', envio);
+    const { autenticar, protegido } = await import('../lib/api/cliente');
+
+    await autenticar({});
+    await expect(protegido('/usuarios/yo')).resolves.toEqual({ ok: true });
+
+    expect(envio).toHaveBeenNthCalledWith(1, '/api/v1/auth/login', expect.objectContaining({
+      credentials: 'include',
+    }));
+    expect(envio).toHaveBeenNthCalledWith(2, '/api/v1/usuarios/yo', expect.objectContaining({
+      credentials: 'same-origin',
+    }));
+    expect(new Headers(envio.mock.calls[1][1]?.headers).get('Authorization')).toBe('Bearer token-de-prueba');
+  });
+
   it('comparte una renovación y reintenta cada solicitud una sola vez', async () => {
     let resolver!: (r: Response) => void;
     const pendiente = new Promise<Response>((resolve) => { resolver = resolve; });
@@ -16,7 +35,7 @@ describe('Cliente HTTP', () => {
         expect(opciones?.credentials).toBe('include');
         return pendiente;
       }
-      expect(opciones?.credentials).toBe('omit');
+      expect(opciones?.credentials).toBe('same-origin');
       return Promise.resolve(headers.has('Authorization') ? respuesta(200, { ok: true }) : respuesta(401));
     });
     vi.stubGlobal('fetch', envio);

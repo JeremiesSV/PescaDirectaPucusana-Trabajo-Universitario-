@@ -38,7 +38,7 @@ it('lee una notificación propia y refresca el contador en la campana', async ()
   expect(await screen.findByText('Leída', { exact: true })).toBeVisible();
   expect(await screen.findByRole('link', { name: /^Notificaciones$/ })).toBeVisible();
   const lectura = red.mock.calls.find(([ruta]) => ruta === prefijo + '/notificaciones/aviso/lectura');
-  expect(lectura?.[1]?.credentials).toBe('omit');
+  expect(lectura?.[1]?.credentials).toBe('same-origin');
   expect(new Headers(lectura?.[1]?.headers).get('Authorization')).toBe('Bearer prueba');
 });
 
